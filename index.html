@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>两页网站</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#8B5CF6',
+                        dark: '#1E293B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .page-transition {
+                transition: opacity 0.5s ease, transform 0.5s ease;
+            }
+            .page-enter {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            .page-active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 min-h-screen flex flex-col">
+    <!-- 导航栏 -->
+    <header class="bg-white shadow-md fixed w-full top-0 z-10 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-beanbag text-primary text-2xl"></i>
+                <h1 class="text-xl font-bold text-dark">测试网站</h1>
+            </div>
+            <nav>
+                <ul class="flex space-x-6">
+                    <li><a href="#" id="nav-home" class="text-primary font-medium hover:text-primary/80 transition-colors">首页</a></li>
+                    <li><a href="#" id="nav-page2" class="text-gray-600 font-medium hover:text-primary transition-colors">第二页</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="flex-grow pt-20 pb-16">
+        <!-- 首页 -->
+        <section id="page-home" class="page-transition page-active container mx-auto px-4 py-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mb-10 inline-block">
+                    <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-home text-primary text-4xl"></i>
+                    </div>
+                    <h2 class="text-[clamp(2rem,5vw,3rem)] font-bold text-dark mb-6">欢迎来到首页</h2>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        这是一个简单的网站首页，您可以点击下方按钮跳转到第二页，体验页面之间的切换效果。
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8 mb-10 transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <h3 class="text-xl font-semibold mb-4 text-dark">网站功能</h3>
+                    <ul class="text-left space-y-3 max-w-md mx-auto">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>支持首页与第二页之间的无缝切换</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>响应式设计，适配各种屏幕尺寸</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>平滑的页面过渡动画效果</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <button id="go-to-page2" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-full transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1 flex items-center mx-auto">
+                    前往第二页
+                    <i class="fa fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 第二页 -->
+        <section id="page2" class="page-transition page-enter hidden container mx-auto px-4 py-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mb-10 inline-block">
+                    <div class="w-24 h-24 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-file-text-o text-accent text-4xl"></i>
+                    </div>
+                    <h2 class="text-[clamp(2rem,5vw,3rem)] font-bold text-dark mb-6">第二页内容</h2>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        这是网站的第二页，您可以通过下方按钮返回首页，或者使用顶部导航栏在页面之间切换。
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8 mb-10 transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <h3 class="text-xl font-semibold mb-4 text-dark">第二页</h3>
+                    <p class="text-gray-600 max-w-md mx-auto">
+                        仅供测试
+                    </p>
+                </div>
+                
+                <button id="go-to-home" class="bg-accent hover:bg-accent/90 text-white font-medium py-3 px-8 rounded-full transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1 flex items-center mx-auto">
+                    <i class="fa fa-arrow-left mr-2"></i>
+                    返回首页
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-6">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 测试</p>
+            <p class="text-gray-400 text-sm mt-2">使用 Tailwind CSS 和 JavaScript 构建</p>
+        </div>
+    </footer>
+
+    <script>
+        // 获取页面元素
+        const homePage = document.getElementById('page-home');
+        const page2 = document.getElementById('page2');
+        const goToPage2Btn = document.getElementById('go-to-page2');
+        const goToHomeBtn = document.getElementById('go-to-home');
+        const navHome = document.getElementById('nav-home');
+        const navPage2 = document.getElementById('nav-page2');
+        const header = document.querySelector('header');
+
+        // 切换到第二页
+        function showPage2() {
+            // 隐藏首页
+            homePage.classList.remove('page-active');
+            homePage.classList.add('page-enter');
+            
+            // 显示第二页
+            setTimeout(() => {
+                homePage.classList.add('hidden');
+                page2.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    page2.classList.remove('page-enter');
+                    page2.classList.add('page-active');
+                }, 50);
+            }, 300);
+            
+            // 更新导航样式
+            navHome.classList.remove('text-primary');
+            navHome.classList.add('text-gray-600');
+            navPage2.classList.remove('text-gray-600');
+            navPage2.classList.add('text-primary');
+            
+            // 更改头部背景
+            header.classList.add('bg-gray-900');
+            header.classList.remove('bg-white');
+            document.querySelectorAll('header a').forEach(link => {
+                link.classList.add('text-white');
+                link.classList.remove('text-gray-600');
+            });
+        }
+
+        // 切换到首页
+        function showHomePage() {
+            // 隐藏第二页
+            page2.classList.remove('page-active');
+            page2.classList.add('page-enter');
+            
+            // 显示首页
+            setTimeout(() => {
+                page2.classList.add('hidden');
+                homePage.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    homePage.classList.remove('page-enter');
+                    homePage.classList.add('page-active');
+                }, 50);
+            }, 300);
+            
+            // 更新导航样式
+            navPage2.classList.remove('text-primary');
+            navPage2.classList.add('text-gray-600');
+            navHome.classList.remove('text-gray-600');
+            navHome.classList.add('text-primary');
+            
+            // 恢复头部背景
+            header.classList.remove('bg-gray-900');
+            header.classList.add('bg-white');
+            document.querySelectorAll('header a').forEach(link => {
+                link.classList.remove('text-white');
+                if (!link.classList.contains('text-primary')) {
+                    link.classList.add('text-gray-600');
+                }
+            });
+        }
+
+        // 添加事件监听器
+        goToPage2Btn.addEventListener('click', showPage2);
+        goToHomeBtn.addEventListener('click', showHomePage);
+        navHome.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!homePage.classList.contains('page-active')) {
+                showHomePage();
+            }
+        });
+        navPage2.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!page2.classList.contains('page-active')) {
+                showPage2();
+            }
+        });
+
+        // 滚动时改变导航栏样式
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'shadow-lg');
+                header.classList.remove('py-3', 'shadow-md');
+            } else {
+                header.classList.add('py-3', 'shadow-md');
+                header.classList.remove('py-2', 'shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
